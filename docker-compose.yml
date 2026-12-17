@@ -1,0 +1,11 @@
+services:
+  nexus:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      DB_PATH: /data/nexus.db
+      HINDSIGHT_URL: ${HINDSIGHT_URL:-}
+      HINDSIGHT_API_KEY: ${HINDSIGHT_API_KEY:-}
+    volumes: [memory:/data]
+volumes:
+  memory:
